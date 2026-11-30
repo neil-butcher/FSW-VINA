@@ -215,5 +215,10 @@ class FormStepSelectMultiple extends Component
             // exception, question id 49 had specific logic.
             $this->students = $this->form->getStudentsFotQuestion49($this->jsonQuestion->depends_on_question);
         }
+        if (PostForm::getFilterQuestionId($this->jsonQuestion) !== null) {
+            // Only students selected in an earlier select_students question (question_options.filter_by_question)
+            $this->students = $this->form->filterStudentsForQuestion($this->students, $this->jsonQuestion);
+            $this->form->pruneSubjectAnswersToStudents($this->jsonQuestion, $this->students);
+        }
     }
 }

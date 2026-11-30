@@ -128,15 +128,42 @@ class StepController extends Component
             return;
         }
 
-        $this->stepId--;
-        $question = SurveyQuestion::where('order', '<=', $this->stepId)
-            ->orderBy('order', 'desc')
-            ->where('enabled', true)->first();
-        // In case of a question is disabled, skip it. We have to set the order as the new stpId
-        $this->stepId = $question->order;
+        do {
+            $this->stepId--;
+            $question = SurveyQuestion::where('order', '<=', $this->stepId)
+                ->orderBy('order', 'desc')
+                ->where('enabled', true)->first();
+            // In case of a question is disabled, skip it. We have to set the order as the new stpId
+            $this->stepId = $question->order;
+            // Also skip filtered select_students questions that have no students to choose from,
+            // otherwise setQuestion() would immediately skip forward again.
+        } while ($this->stepId > 0 && $this->hasNoFilteredStudents($question));
         $this->jsonQuestion = $question;
 
         $this->setActiveStep($this->jsonQuestion);
+    }
+
+    /**
+     * A select_students, select_for_subject or select_multiple question with
+     * question_options.filter_by_question only uses the students selected in that earlier
+     * question. When there are too few of them there is nothing to ask, so the question is skipped.
+     */
+    private function hasNoFilteredStudents(SurveyQuestion $question): bool
+    {
+        // Minimum number of students needed for the question to make sense.
+        // select_for_subject asks about relations between students, so it needs at least two.
+        $minimumStudents = [
+            'select_students' => 1,
+            'select_multiple' => 1,
+            'select_for_subject' => 2,
+        ];
+
+        if (! isset($minimumStudents[$question->form_type])
+            || PostForm::getFilterQuestionId($question) === null) {
+            return false;
+        }
+
+        return count($this->form->getStudentsForQuestion($question)) < $minimumStudents[$question->form_type];
     }
 
     public function stepDown(): void
@@ -236,6 +263,18 @@ class StepController extends Component
         // In case of a question is disabled, skip it. We have to set the order as the new stpId
         $this->stepId = $question->order;
         $this->jsonQuestion = $question;
+
+        if ($this->hasNoFilteredStudents($this->jsonQuestion)) {
+            // Remove a stale answer, e.g. when the student went back and deselected everyone
+            // in the question this one is filtered by.
+            SurveyAnswer::where('question_id', $this->jsonQuestion->id)
+                ->where('student_id', session('student-id'))
+                ->delete();
+            $this->stepId++;
+            $this->setQuestion();
+
+            return;
+        }
 
         if (isset($this->jsonQuestion->depends_on_question)) {
             if (in_array($this->jsonQuestion->id, [36, 39, 40, 41, 42, 50, 51, 52])) {

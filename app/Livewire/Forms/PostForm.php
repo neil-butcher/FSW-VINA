@@ -40,6 +40,106 @@ class PostForm extends Form
             ->toArray();
     }
 
+    /**
+     * Students the active student selected in an earlier select_students question.
+     * Used to narrow the options of a later select_students question
+     * (e.g. "Who are your friends?" -> "Of those, who do you see online?").
+     */
+    public function getStudentsSelectedInQuestion(int $questionId): array
+    {
+        $answer = SurveyAnswer::where('student_id', $this->getStudent()->id)
+            ->where('question_id', $questionId)
+            ->first();
+
+        $selectedIds = $answer?->student_answer;
+        if (! is_array($selectedIds) || empty($selectedIds)) {
+            return [];
+        }
+
+        return SurveyStudent::where('survey_id', $this->getSurvey()->id)
+            ->whereNot('id', $this->getStudent()->id)
+            ->whereIn('id', $selectedIds)
+            ->orderBy('name')
+            ->get()
+            ->toArray();
+    }
+
+    /**
+     * The question id set in question_options.filter_by_question, or null when not filtered.
+     */
+    public static function getFilterQuestionId(SurveyQuestion $question): ?int
+    {
+        $filterQuestionId = $question->question_options['filter_by_question'] ?? null;
+
+        return empty($filterQuestionId) ? null : (int) $filterQuestionId;
+    }
+
+    /**
+     * Students for a select_students / select_for_subject / select_multiple question:
+     * everyone in the class, or only those selected in the question referenced by
+     * question_options.filter_by_question.
+     */
+    public function getStudentsForQuestion(SurveyQuestion $question): array
+    {
+        return $this->filterStudentsForQuestion($this->getStudentsWithoutActiveStudent(), $question);
+    }
+
+    /**
+     * Narrow an already built list of students to those selected in the question referenced by
+     * question_options.filter_by_question. Returns the list unchanged when no filter is set.
+     */
+    public function filterStudentsForQuestion(array $students, SurveyQuestion $question): array
+    {
+        $filterQuestionId = self::getFilterQuestionId($question);
+        if ($filterQuestionId === null) {
+            return $students;
+        }
+
+        $allowedIds = array_column($this->getStudentsSelectedInQuestion($filterQuestionId), 'id');
+
+        return array_values(array_filter(
+            $students,
+            fn ($student) => in_array($student['id'], $allowedIds)
+        ));
+    }
+
+    /**
+     * For per-subject (json) answers of a filtered question: remove answers about students that
+     * are no longer in the filtered list, and remove those students from multi-select answer values.
+     * This keeps answers consistent when the participant goes back and changes the earlier question.
+     */
+    public function pruneSubjectAnswersToStudents(SurveyQuestion $question, array $students): void
+    {
+        $allowedIds = array_column($students, 'id');
+
+        $answers = SurveyAnswer::where('student_id', $this->getStudent()->id)
+            ->where('question_id', $question->id)
+            ->get();
+
+        foreach ($answers as $answer) {
+            $studentAnswer = $answer->student_answer;
+            if (! isset($studentAnswer['student_id'])) {
+                continue;
+            }
+            if (! in_array($studentAnswer['student_id'], $allowedIds)) {
+                $answer->delete();
+
+                continue;
+            }
+            if (isset($studentAnswer['value']) && is_array($studentAnswer['value'])) {
+                $value = array_values(array_filter(
+                    $studentAnswer['value'],
+                    fn ($id) => in_array($id, $allowedIds)
+                ));
+                if ($value !== $studentAnswer['value']) {
+                    $studentAnswer['value'] = $value;
+                    $answer->student_answer = $studentAnswer;
+                    $answer->save();
+                }
+            }
+        }
+    }
+
     #[Computed(persist: true)]
     public function getStudentsOtherEthnicityWithResponse($questionId): array
     {

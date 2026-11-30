@@ -135,7 +135,10 @@ class FormStepSelectForSubject extends Component
 
     public function mount(): void
     {
-        $this->students = $this->form->getStudentsWithoutActiveStudent();
+        $this->students = $this->form->getStudentsForQuestion($this->jsonQuestion);
+        if (PostForm::getFilterQuestionId($this->jsonQuestion) !== null) {
+            $this->form->pruneSubjectAnswersToStudents($this->jsonQuestion, $this->students);
+        }
 
         $this->subject = array_shift($this->students);
         $this->finishedSubjects[] = $this->subject;

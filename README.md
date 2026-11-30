@@ -176,6 +176,34 @@ After modifying the json files, you can import the question via the url {your ur
 - `select_multiple` -  Multiple choice question for multiple students
 - `display` - Display question with text, this is not really a question but a text display
 
+##### Filtering students by an earlier answer
+A `select_students`, `select_for_subject` or `select_multiple` question can be limited to the students the
+participant selected in an earlier `select_students` question by adding `filter_by_question` (the `question_id`
+of the earlier question) to `question_options`. The earlier question must come before this one in the `order`.
+
+- `select_students`: only the selected students are offered as options.
+- `select_for_subject`: only the selected students are asked about, and only they are offered as options.
+- `select_multiple`: only the selected students are asked about. This is combined with any `depends_on_question` logic.
+
+If there are too few students to ask about (none, or fewer than two for `select_for_subject`), the question is skipped.
+If the participant goes back and changes the earlier answer, saved answers about students who are no longer selected are removed.
+
+```json
+{
+    "question_id": 60,
+    "order": 10,
+    "form_type": "select_students",
+    "question_type": "array",
+    "question_title": "Friends online",
+    "question_content": "Which of your friends do you see <b>online</b>?",
+    "question_options": {
+        "filter_by_question": 10,
+        "extra_text": "You can tick as many as you want.",
+        "error_empty_text": "You didn't select anyone. Are you sure you want to continue?"
+    }
+}
+```
+
 #### Mobile Web App
 The survey app is build for mobile web app tested on iPhone X and 11 with Safari browser. Should work on other browsers but focus is with Safari and Chrome. 
 Code for the survey questions and answers lives in directory `app/Livewire/Forms` and frontend in `resources/views/livewire/forms`

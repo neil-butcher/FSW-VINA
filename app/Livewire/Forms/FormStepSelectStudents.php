@@ -82,7 +82,7 @@ class FormStepSelectStudents extends Component
 
     public function mount(): void
     {
-        $this->students = $this->form->getStudentsWithoutActiveStudent();
+        $this->students = $this->form->getStudentsForQuestion($this->jsonQuestion);
 
         if (is_null($this->savedAnswers)) {
             return;
