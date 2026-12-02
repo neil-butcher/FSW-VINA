@@ -41,6 +41,10 @@ class FormStepSelectMultiple extends Component
 
     public $disabledBtn = false;
 
+    // question_options.multi_answer: several answer options can be picked for each student.
+    // $answerSelected is then a list of ['id' => .., 'value' => ..] instead of a single one.
+    public bool $multiAnswer = false;
+
     protected $listeners = [
         'set-show-shrink-true' => 'setShowShrinkTrue',
         'set-answer-button-square' => 'setAnswerButtonSquare',
@@ -80,8 +84,34 @@ class FormStepSelectMultiple extends Component
         $this->save();
     }
 
+    public function toggleAnswer(int $id): void
+    {
+        if (! $this->multiAnswer) {
+            return;
+        }
+
+        $key = array_search($id, array_column($this->answerSelected, 'id'));
+        if (is_int($key)) {
+            array_splice($this->answerSelected, $key, 1);
+        } else {
+            foreach ($this->jsonQuestion->question_answer_options as $option) {
+                if ($option['id'] == $id) {
+                    $this->answerSelected[] = ['id' => $option['id'], 'value' => $option['value']];
+                }
+            }
+        }
+
+        $this->dispatch('set-loading-false')->component(FormButtons::class);
+    }
+
     public function removeSelectedSquare(int $id): void
     {
+        if ($this->multiAnswer) {
+            $this->toggleAnswer($id);
+
+            return;
+        }
+
         if (in_array($id, $this->answerSelected)) {
             $this->answerSelected = [];
         }
@@ -100,9 +130,14 @@ class FormStepSelectMultiple extends Component
             $this->dispatch('set-loading-false')->component(FormButtons::class);
             throw $e;
         }
+        if ($this->multiAnswer) {
+            $value = array_column($this->answerSelected, 'id'); // empty list when skipped
+        } else {
+            $value = array_key_exists('id', $this->answerSelected) ? $this->answerSelected['id'] : 99;
+        }
         $answer = [
             'student_id' => $this->subject['id'],
-            'value' => array_key_exists('id', $this->answerSelected) ? $this->answerSelected['id'] : 99,
+            'value' => $value,
         ];
         $this->jsonQuestion->question_title = $this->jsonQuestion->question_title.' ID:'.$this->subject['id'];
         $this->form->createAnswer($answer, $this->jsonQuestion, $this->stepId);
@@ -147,6 +182,7 @@ class FormStepSelectMultiple extends Component
 
     public function mount(): void
     {
+        $this->multiAnswer = ! empty($this->jsonQuestion->question_options['multi_answer']);
         $this->setStudents();
         shuffle($this->students);
         $this->subject = array_shift($this->students);
@@ -190,6 +226,19 @@ class FormStepSelectMultiple extends Component
             $this->dispatch('set-loading-false')->component(FormButtons::class);
 
             return true;
+        }
+
+        if ($this->multiAnswer) {
+            $savedIds = (array) $response->student_answer['value'];
+            foreach ($this->jsonQuestion->question_answer_options as $option) {
+                if (in_array($option['id'], $savedIds)) {
+                    $this->answerSelected[] = ['id' => $option['id'], 'value' => $option['value']];
+                }
+            }
+            $this->dispatch('set-loading-false')->component(FormButtons::class);
+
+            // Answers can still be changed, so the buttons stay enabled.
+            return false;
         }
 
         foreach ($this->jsonQuestion->question_answer_options as $key => $option) {

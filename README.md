@@ -176,6 +176,12 @@ After modifying the json files, you can import the question via the url {your ur
 - `select_multiple` -  Multiple choice question for multiple students
 - `display` - Display question with text, this is not really a question but a text display
 
+##### Several answers per student (`select_multiple`)
+By default a `select_multiple` question takes one answer per student: tapping an option saves it and moves on to
+the next student. Add `"multi_answer": true` to `question_options` to let the participant tick any number of options
+for each student and then go on with the next button. The answer is then saved as a list of option ids, e.g.
+`{"student_id": 12, "value": [1, 3, 9]}` (an empty list when nothing was picked), instead of a single id.
+
 ##### Filtering students by an earlier answer
 A `select_students`, `select_for_subject` or `select_multiple` question can be limited to the students the
 participant selected in an earlier `select_students` question by adding `filter_by_question` (the `question_id`

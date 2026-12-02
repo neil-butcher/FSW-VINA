@@ -12,6 +12,32 @@
                 :showShrink="$showShrink"
         />
 
+        @if($multiAnswer)
+        {{-- question_options.multi_answer: toggle any number of options, then save with the next button --}}
+        @php $selectedIds = array_column($answerSelected, 'id'); @endphp
+        <div class="form-group mt-4 mb-1">
+            <div class="container-sm">
+                <div class="row justify-content-center align-items-center">
+                    <div class="col-11 col-lg-8">
+                        @foreach ($jsonQuestion->question_answer_options as $answer)
+                            @php $isSelected = in_array($answer['id'], $selectedIds); @endphp
+                            <div wire:key="multi-answer-{{ $subject['id'] ?? 0 }}-{{ $answer['id'] }}">
+                                <button type="button"
+                                        data-multi-answer-btn
+                                        id="{{ $answer['id'] }}"
+                                        class="btn press-buttons-inline {{ $isSelected ? 'btn-secondary' : 'btn-outline-secondary' }}"
+                                        aria-pressed="{{ $isSelected ? 'true' : 'false' }}"
+                                        wire:click="toggleAnswer({{ $answer['id'] }})"
+                                        wire:loading.attr="disabled"
+                                        @if($isSelected) style="border: solid 2px orange;" @endif
+                                >{{ ucfirst(printWithQuestionOptions( $answer['value'], $questionOptions, 3)) }}</button>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
+        @else
         <div class="container-sm">
             <div class="row justify-content-center align-items-center text-center">
                 <div class="col-11 col-lg-8">
@@ -47,6 +73,7 @@
                 </div>
             </div>
         </div>
+        @endif
     </div>
 </x-layouts.form>
 
