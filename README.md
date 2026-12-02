@@ -182,6 +182,18 @@ the next student. Add `"multi_answer": true` to `question_options` to let the pa
 for each student and then go on with the next button. The answer is then saved as a list of option ids, e.g.
 `{"student_id": 12, "value": [1, 3, 9]}` (an empty list when nothing was picked), instead of a single id.
 
+##### Only show a question after a specific answer
+Add `only_show_if` to `question_options` to only show a question when the participant picked a given option
+(or one of a list of options) in an earlier question. For per-student questions (`select_multiple`) it is enough
+that the option was picked for any student. Otherwise the question is skipped, and an earlier answer to it is removed.
+
+```json
+"question_options": {
+    "only_show_if": {"question": 1022, "option": 10}
+}
+```
+Use a list, e.g. `"option": [9, 10]`, to show the question when any of those options was picked.
+
 ##### Filtering students by an earlier answer
 A `select_students`, `select_for_subject` or `select_multiple` question can be limited to the students the
 participant selected in an earlier `select_students` question by adding `filter_by_question` (the `question_id`

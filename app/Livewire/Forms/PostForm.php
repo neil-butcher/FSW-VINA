@@ -75,6 +75,36 @@ class PostForm extends Form
     }
 
     /**
+     * question_options.only_show_if = {"question": <question_id>, "option": <option id or list of ids>}:
+     * the question is only shown when the participant picked one of these options in that earlier question,
+     * for any student (per-student answers) or in the answer itself. Without the setting it is always shown.
+     */
+    public function isShownByAnswer(SurveyQuestion $question): bool
+    {
+        $condition = $question->question_options['only_show_if'] ?? null;
+        if (empty($condition['question']) || ! isset($condition['option'])) {
+            return true;
+        }
+        $options = (array) $condition['option'];
+
+        $answers = SurveyAnswer::where('student_id', $this->getStudent()->id)
+            ->where('question_id', (int) $condition['question'])
+            ->get();
+
+        foreach ($answers as $answer) {
+            $studentAnswer = $answer->student_answer;
+            $picked = is_array($studentAnswer) && array_key_exists('value', $studentAnswer)
+                ? (array) $studentAnswer['value']   // per-student answer: {"student_id": .., "value": ..}
+                : (array) $studentAnswer;
+            if (array_intersect($picked, $options)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Students for a select_students / select_for_subject / select_multiple question:
      * everyone in the class, or only those selected in the question referenced by
      * question_options.filter_by_question.

@@ -135,12 +135,21 @@ class StepController extends Component
                 ->where('enabled', true)->first();
             // In case of a question is disabled, skip it. We have to set the order as the new stpId
             $this->stepId = $question->order;
-            // Also skip filtered select_students questions that have no students to choose from,
-            // otherwise setQuestion() would immediately skip forward again.
-        } while ($this->stepId > 0 && $this->hasNoFilteredStudents($question));
+            // Also skip questions that setQuestion() would skip (no students to choose from, or
+            // an only_show_if condition that is not met), otherwise it would immediately skip forward again.
+        } while ($this->stepId > 0 && $this->shouldSkip($question));
         $this->jsonQuestion = $question;
 
         $this->setActiveStep($this->jsonQuestion);
+    }
+
+    /**
+     * Questions that are not shown to this participant: filtered questions without students to ask
+     * about, and questions whose question_options.only_show_if condition is not met.
+     */
+    private function shouldSkip(SurveyQuestion $question): bool
+    {
+        return $this->hasNoFilteredStudents($question) || ! $this->form->isShownByAnswer($question);
     }
 
     /**
@@ -264,9 +273,9 @@ class StepController extends Component
         $this->stepId = $question->order;
         $this->jsonQuestion = $question;
 
-        if ($this->hasNoFilteredStudents($this->jsonQuestion)) {
+        if ($this->shouldSkip($this->jsonQuestion)) {
             // Remove a stale answer, e.g. when the student went back and deselected everyone
-            // in the question this one is filtered by.
+            // in the question this one is filtered by, or unpicked the option it depends on.
             SurveyAnswer::where('question_id', $this->jsonQuestion->id)
                 ->where('student_id', session('student-id'))
                 ->delete();
