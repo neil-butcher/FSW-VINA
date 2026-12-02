@@ -145,6 +145,9 @@ class FormStepSelectMultiple extends Component
         if (array_key_exists(0, $this->students)) {
             $this->stepUp();
         } else {
+            // Last student: the page moves on to the next question. Don't re-render this one first,
+            // otherwise the name that was just animated away briefly shows up again.
+            $this->skipRender();
             $this->dispatch('step-up')->component(StepController::class);
         }
     }
