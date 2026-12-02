@@ -1,21 +1,10 @@
 [
     {
-        "question_id": 53,
-        "order": 0,
-        "question_type": "text",
-        "question_title": "Intro ",
-        "question_content": "",
-        "question_answer_options": "",
-        "question_options": {
-            "extra_text": ""
-        }
-    },
-    {
         "question_id": 1,
         "order": 1,
         "question_type": "text",
-        "question_title": "Class code ",
-        "question_content": "What is the code of your network?",
+        "question_title": "Class ID",
+        "question_content": "What is the ID of your class?",
         "question_answer_options": "",
         "question_options": {
             "extra_text": ""
@@ -29,137 +18,86 @@
         "question_content": "What is your first name?",
         "question_answer_options": "",
         "question_options": {
-            "extra_text": "Your last name is not required. If someone in your network has the same first name as you, you can add the first letter of your last name."
+            "extra_text": "Your last name is not required. If someone in your class has the same first name as you, you can add the first letter of your last name."
         }
     },
     {
-        "question_id": 4,
+        "question_id": 1003,
+        "order": 3,
+        "form_type": "text",
+        "question_type": "text",
+        "question_title": "Student ID",
+        "question_content": "Please enter your SMART+ ID. This is the four digit number on the card in the pack provided.",
+        "question_answer_options": "",
+        "question_options": {
+            "extra_text": "",
+            "error_empty_text": "You didn't enter your SMART+ ID. Are you sure you want to continue?"
+        }
+    },
+    {
+        "question_id": 50,
         "order": 4,
-        "form_type": "select",
-        "question_type": "int",
-        "question_title": "Gender",
-        "question_content": "What is your gender?",
-        "question_answer_options": [
-            {"id": 1, "value": "Male"},
-            {"id": 2, "value": "Female"},
-            {"id": 3, "value": "Non-binary"},
-            {"id": 4, "value": "Other"}
-        ],
+        "form_type": "display",
+        "question_type": "text",
+        "question_title": "Intro",
+        "question_content": "Please answer the following questions about you and others in your class.",
         "question_options": {
-            "error_empty_text": "You have not selected an answer. Are you sure you want to continue?"
+            "extra_text": ""
         }
+
     },
     {
-        "question_id": 33,
+        "question_id": 1004,
         "order": 5,
-        "form_type": "select",
-        "question_type": "int",
-        "question_title": "Siblings",
-        "question_content": "How many <b>older</b> brothers and sisters do you have in total?\n\n",
-        "question_answer_options": [
-            {"id": 1, "value": "0"},
-            {"id": 2, "value": "1"},
-            {"id": 3, "value": "2"},
-            {"id": 4, "value": "3 or more"}
-        ],
+        "form_type": "select_students",
+        "question_type": "array",
+        "question_title": "Friends",
+        "question_content": "Who is your friend?",
         "question_options": {
-            "error_empty_text": "You have not selected an answer. Are you sure you want to continue?"
+            "extra_text": "You can tick as many as you want.",
+            "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
+            "error_one_text": "You only selected one person, you can select as many people as you want. Are you sure you want to continue?"
         }
     },
     {
-        "question_id": 34,
+        "question_id": 1005,
         "order": 6,
-        "form_type": "select",
-        "question_type": "int",
-        "question_title": "Date of birth",
-        "question_content": "What is your month of birth?",
+        "form_type": "select_multiple",
+        "question_type": "json",
+        "question_title": "Friends_online",
+        "question_content": "How much do you think your friendship with this friend is based on spending time together online? ",
         "question_answer_options": [
-            {"id": 1, "value": "January"},
-            {"id": 2, "value": "February"},
-            {"id": 3, "value": "March"},
-            {"id": 4, "value": "April"},
-            {"id": 5, "value": "May"},
-            {"id": 6, "value": "June"},
-            {"id": 7, "value": "July"},
-            {"id": 8, "value": "August"},
-            {"id": 9, "value": "September"},
-            {"id": 10, "value": "October"},
-            {"id": 11, "value": "November"},
-            {"id": 12, "value": "December"}
+            {"id": 1, "value": "Fully"},
+            {"id": 2, "value": "Mostly"},
+            {"id": 3, "value": "Not so much"},
+            {"id": 4, "value": "Not at all"},
+            {"id": 5, "value": "I'm not sure"}
         ],
-        "question_options": {
-            "error_empty_text": "You have not selected an answer. Are you sure you want to continue?"
+	"question_options": {
+	    "filter_by_question": 1004,
+            "error_empty_text": "You didn't select anything. Are you sure you want to continue?"
         }
     },
     {
-        "question_id": 5,
+        "question_id": 1006,
         "order": 7,
-        "form_type": "select",
-        "question_type": "int",
-        "question_title": "Education level",
-        "question_content": "What is your education level?",
-        "question_answer_options": [
-            {"id": 1, "value": "level 1"},
-            {"id": 2, "value": "level 2"},
-            {"id": 3, "value": "level 3"},
-            {"id": 4, "value": "level 4"},
-            {"id": 5, "value": "Level 5"},
-            {"id": 6, "value": "Level 6"}
-        ],
+        "form_type": "select_students",
+        "question_type": "array",
+        "question_title": "Support",
+        "question_content": "Who would you talk to if you had a personal problem or needed help getting something done?",
         "question_options": {
-            "error_empty_text": "You have not selected an answer. Are you sure you want to continue?"
+            "extra_text": "You can tick as many as you want.",
+            "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
+            "error_one_text": "You only selected one person, you can select as many people as you want. Are you sure you want to continue?"
         }
     },
     {
-        "question_id": 6,
+        "question_id": 1007,
         "order": 8,
-        "form_type": "select",
-        "question_type": "int",
-        "question_title": "Time in class",
-        "question_content": "How long have you been in this class?",
-        "question_answer_options": [
-            {"id": 1, "value": "Less than a year"},
-            {"id": 2, "value": "1 to 2 years"},
-            {"id": 3, "value": "2 to 3 years"},
-            {"id": 4, "value": "3 years or longer"}
-        ],
-        "question_options": {
-            "error_empty_text": "You have not selected an answer. Are you sure you want to continue?"
-        }
-    },
-    {
-        "question_id": 10,
-        "order": 9,
-        "form_type": "select_students",
-        "question_type": "array",
-        "question_title": "Best friends",
-        "question_content": "Who is your <b>best</b> friend?",
-        "question_options": {
-            "extra_text": "You can tick as many as you want.",
-            "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
-            "error_one_text": "You only selected one person, you can select as many people as you want. Are you sure you want to continue?"
-        }
-    },
-    {
-        "question_id": 46,
-        "order": 10,
-        "form_type": "select_students",
-        "question_type": "array",
-        "question_title": "Dislike",
-        "question_content": "Who do you prefer <b>not</b> to interact with?",
-        "question_options": {
-            "extra_text": "You can tick as many as you want.",
-            "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
-            "error_one_text": "You only selected one person, you can select as many people as you want. Are you sure you want to continue?"
-        }
-    },
-    {
-        "question_id": 47,
-        "order": 11,
         "form_type": "select_students",
         "question_type": "array",
         "question_title": "Popularity",
-        "question_content": "Who is most <b>popular</b>? ",
+        "question_content": "Who is popular among your classmates?",
         "question_options": {
             "extra_text": "You can tick as many as you want.",
             "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
@@ -167,49 +105,294 @@
         }
     },
     {
-        "question_id": 12,
+        "question_id": 1008,
+        "order": 9,
+        "form_type": "select_students",
+        "question_type": "array",
+        "question_title": "Negative",
+        "question_content": "Who do you not get along with easily or have many arguments with?",
+        "question_options": {
+            "extra_text": "You can tick as many as you want.",
+            "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
+            "error_one_text": "You only selected one person, you can select as many people as you want. Are you sure you want to continue?"
+        }
+    },    
+    {
+        "question_id": 1009,
+        "order": 10,
+        "form_type": "select_students",
+        "question_type": "array",
+        "question_title": "Time_in_breaks",
+        "question_content": "Who do you usually spend time with at school but outside of classes, such as in breaks, during lunch, on the way to and from school?",
+        "question_options": {
+            "extra_text": "You can tick as many as you want.",
+            "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
+            "error_one_text": "You only selected one person, you can select as many people as you want. Are you sure you want to continue?"
+        }
+    },   
+    {
+        "question_id": 1010,
+        "order": 11,
+        "form_type": "select_students",
+        "question_type": "array",
+        "question_title": "Time_offline",
+        "question_content": "Who do you usually spend time with <b>in person</b> in your free time (not at school or organised clubs/activities)?",
+        "question_options": {
+            "extra_text": "You can tick as many as you want.",
+            "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
+            "error_one_text": "You only selected one person, you can select as many people as you want. Are you sure you want to continue?"
+        }
+    },   
+    {
+        "question_id": 1011,
         "order": 12,
-        "form_type": "select_for_subject",
-        "question_type": "json",
-        "question_title": "Friend of class members",
-        "question_content": "Who are the friends with the following person?",
+        "form_type": "select_students",
+        "question_type": "array",
+        "question_title": "Time_online",
+        "question_content": "Who do you usually talk to or spend time with <b>online</b> in your free time (not at school or organised clubs/activities)?",
         "question_options": {
             "extra_text": "You can tick as many as you want.",
-            "error_text": "You did not indicate any friends!",
+            "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
+            "error_one_text": "You only selected one person, you can select as many people as you want. Are you sure you want to continue?"
+        }
+    },   
+    {
+        "question_id": 1012,
+        "order": 13,
+        "form_type": "select_students",
+        "question_type": "array",
+        "question_title": "SM_time_lot",
+        "question_content": "Who spends a lot of time on social media?",
+        "question_options": {
+            "extra_text": "You can tick as many as you want.",
+            "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
+            "error_one_text": "You only selected one person, you can select as many people as you want. Are you sure you want to continue?"
+        }
+    },   
+    {
+        "question_id": 1013,
+        "order": 14,
+        "form_type": "select_students",
+        "question_type": "array",
+        "question_title": "SM_time_little",
+        "question_content": "Who spends little or no time at all on social media?",
+        "question_options": {
+            "extra_text": "You can tick as many as you want.",
+            "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
+            "error_one_text": "You only selected one person, you can select as many people as you want. Are you sure you want to continue?"
+        }
+    },   
+    {
+        "question_id": 1014,
+        "order": 15,
+        "form_type": "select_students",
+        "question_type": "array",
+        "question_title": "SM_knows_content",
+        "question_content": "Who would you ask if you wanted to know about new popular social media content (such as memes, videos or other content)?",
+        "question_options": {
+            "extra_text": "You can tick as many as you want.",
+            "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
+            "error_one_text": "You only selected one person, you can select as many people as you want. Are you sure you want to continue?"
+        }
+    },   
+    {
+        "question_id": 1015,
+        "order": 16,
+        "form_type": "select_students",
+        "question_type": "array",
+        "question_title": "SM_discuss_with",
+        "question_content": "With whom do you discuss social media content?",
+        "question_options": {
+            "extra_text": "You can tick as many as you want.",
             "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
             "error_one_text": "You only selected one person, you can select as many people as you want. Are you sure you want to continue?"
         }
     },
     {
-        "question_id": 15,
-        "order": 13,
+        "question_id": 1016,
+        "order": 17,
         "form_type": "select_multiple",
         "question_type": "json",
-        "question_title": "Well known",
-        "question_content": "How well do you know the following person?",
+        "question_title": "SM_discuss_with_freq",
+        "question_content": "How often do you discuss social media content with this person?",
         "question_answer_options": [
-            {"id": 1, "value": "Very well"},
-            {"id": 2, "value": "Well"},
-            {"id": 3, "value": "A little"},
-            {"id": 4, "value": "Not very well"},
-            {"id": 5, "value": "Not at all"}
+            {"id": 1, "value": "Very often"},
+            {"id": 2, "value": "Often"},
+            {"id": 3, "value": "Sometimes"},
+            {"id": 4, "value": "Rarely"},
+            {"id": 5, "value": "I'm not sure"}
         ],
+	"question_options": {
+	    "filter_by_question": 1015,
+            "error_empty_text": "You didn't select anything. Are you sure you want to continue?"
+        }
+    },
+    {
+        "question_id": 1017,
+        "order": 18,
+        "form_type": "select_students",
+        "question_type": "array",
+        "question_title": "SM_gets_content",
+        "question_content": "Who gets social media content regularly from someone outside the class? For example, they might receive it from a friend, sibling or other family member.",
         "question_options": {
             "extra_text": "You can tick as many as you want.",
-            "error_empty_text": "You have not selected an answer. Are you sure you want to continue?",
+            "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
+            "error_one_text": "You only selected one person, you can select as many people as you want. Are you sure you want to continue?"
+        }
+    },   
+    {
+        "question_id": 1018,
+        "order": 19,
+        "form_type": "select_students",
+        "question_type": "array",
+        "question_title": "SM_use_with",
+        "question_content": "Who do you use social media with? For example, you may both be on your phone while sitting in the same room or you may create content together.",
+        "question_options": {
+            "extra_text": "You can tick as many as you want.",
+            "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
             "error_one_text": "You only selected one person, you can select as many people as you want. Are you sure you want to continue?"
         }
     },
+    {
+        "question_id": 1019,
+        "order": 20,
+        "form_type": "select_multiple",
+        "question_type": "json",
+        "question_title": "SM_use_with_freq",
+        "question_content": "How often do you use social media together with this person?",
+        "question_answer_options": [
+            {"id": 1, "value": "Very often"},
+            {"id": 2, "value": "Often"},
+            {"id": 3, "value": "Sometimes"},
+            {"id": 4, "value": "Rarely"},
+            {"id": 5, "value": "I'm not sure"}
+        ],
+	"question_options": {
+	    "filter_by_question": 1018,
+            "error_empty_text": "You didn't select anything. Are you sure you want to continue?"
+        }
+    },
+    {
+        "question_id": 1020,
+        "order": 21,
+        "form_type": "select_students",
+        "question_type": "array",
+        "question_title": "SM_activity_see",
+        "question_content": "Whose activity do you see on social media, even if it is shown to you by someone else?",
+        "question_options": {
+            "extra_text": "You can tick as many as you want.",
+            "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
+            "error_one_text": "You only selected one person, you can select as many people as you want. Are you sure you want to continue?"
+        }
+    },
+    {
+        "question_id": 1021,
+        "order": 22,
+        "form_type": "select_multiple",
+        "question_type": "json",
+        "question_title": "SM_activity_see_freq",
+        "question_content": "How often do you see this person's activity on social media?",
+        "question_answer_options": [
+            {"id": 1, "value": "Very often"},
+            {"id": 2, "value": "Often"},
+            {"id": 3, "value": "Sometimes"},
+            {"id": 4, "value": "Rarely"},
+            {"id": 5, "value": "I'm not sure"}
+        ],
+	"question_options": {
+	    "filter_by_question": 1020,
+            "error_empty_text": "You didn't select anything. Are you sure you want to continue?"
+         }
+    },
+    {
+        "question_id": 1022,
+        "order": 23,
+        "form_type": "select_multiple",
+        "question_type": "json",
+        "question_title": "SM_acitivty_see_feel",
+        "question_content": "How do you usually feel when you see online content this person shares, through social media, messaging apps, or in person? You can pick any number of words that describe your feelings.",
+        "question_answer_options": [
+            {"id": 1, "value": "Entertained"},
+            {"id": 2, "value": "Amused"},
+            {"id": 3, "value": "Informed"},
+            {"id": 4, "value": "Confused"},
+            {"id": 5, "value": "Bored"},
+	        {"id": 6, "value": "Upset"},
+            {"id": 7, "value": "Hurt"},
+            {"id": 8, "value": "Angry"},
+            {"id": 9, "value": "Sad"},
+            {"id": 10, "value": "Other"}
 
+        ],
+	"question_options": {
+	    "filter_by_question": 1020,
+            "multi_answer": true,
+            "extra_text": "You can tick as many as you want.",
+	    "error_empty_text": "You didn't select anything, you can select as many options as you want. Are you sure you want to continue?"
+        }
+    },
+    {
+        "question_id": 1023,
+        "order": 24,
+        "form_type": "text",
+        "question_type": "text",
+        "question_title": "SM_activity_see_feel_other",
+        "question_content": "If you picked <b>other</b> anytime in the last question, please describe the feelings you had that were missing from the list. You can type in any number of feelings.",
+        "question_answer_options": "",
+        "question_options": {
+            "only_show_if": {"question": 1022, "option": 10},
+            "extra_text": "If you did not pick the other option earlier, you can leave this question empty and move on by tapping the right arrow button.",
+            "error_empty_text": "You didn't type anything. If you did not pick the other option, that's fine. Are you sure you want to continue?"
+        }
+    },
+    {
+        "question_id": 1024,
+        "order": 25,
+        "form_type": "select_students",
+        "question_type": "array",
+        "question_title": "SM_activity_like",
+        "question_content": "Whose social media activity do you usually like?",
+        "question_options": {
+            "extra_text": "You can tick as many as you want.",
+            "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
+            "error_one_text": "You only selected one person, you can select as many people as you want. Are you sure you want to continue?"
+        }
+    },  
+    {
+        "question_id": 1025,
+        "order": 26,
+        "form_type": "select_students",
+        "question_type": "array",
+        "question_title": "SM_activity_dislike",
+        "question_content": "Whose social media activity do you usually dislike?",
+        "question_options": {
+            "extra_text": "You can tick as many as you want.",
+            "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
+            "error_one_text": "You only selected one person, you can select as many people as you want. Are you sure you want to continue?"
+        }
+    },      
+    {
+        "question_id": 1026,
+        "order": 27,
+        "form_type": "select_students",
+        "question_type": "array",
+        "question_title": "SM_conflict_about",
+        "question_content": "Who have you ever got into a conflict with about something you saw on social media?",
+        "question_options": {
+            "extra_text": "You can tick as many as you want.",
+            "error_empty_text": "You didn't select anyone, you can select as many people as you want. Are you sure you want to continue?",
+            "error_one_text": "You only selected one person, you can select as many people as you want. Are you sure you want to continue?"
+        }
+    },   
     {
         "question_id": 31,
-        "order": 14,
+        "order": 28,
         "form_type": "display",
         "question_type": "text",
         "question_title": "End",
-        "question_content": "This is the end of the survey.",
+        "question_content": "This is the end of this part.",
         "question_options": {
-            "extra_text": "Thank you for your input!"
+            "extra_text": "Thank you for your answers. Please click on the button below, close this tab, and continue working in the other tab."
         }
     }
 ]
